@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>日次報告かんたんリンク</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f7f5f1;
+        --card: #ffffff;
+        --ink: #26221d;
+        --ink-sub: #6f6a61;
+        --accent: #2e6b4f;
+        --accent-ink: #ffffff;
+        --line: #e3ded4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181a;
+          --card: #222427;
+          --ink: #f0ede7;
+          --ink-sub: #a8a49b;
+          --accent: #4caf83;
+          --accent-ink: #10231a;
+          --line: #35373b;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+      }
+      main {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 32px 24px 28px;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+      }
+      .spinner {
+        width: 36px;
+        height: 36px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        border: 3px solid var(--line);
+        border-top-color: var(--accent);
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner { animation: none; }
+      }
+      h1 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 0 0 8px;
+        letter-spacing: 0.02em;
+      }
+      .detail {
+        font-size: 0.92rem;
+        color: var(--ink-sub);
+        margin: 0 0 22px;
+        line-height: 1.6;
+      }
+      .detail strong { color: var(--ink); font-weight: 700; }
+      a.open-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a.open-btn:active { opacity: 0.85; }
+      .note {
+        font-size: 0.78rem;
+        color: var(--ink-sub);
+        margin: 14px 0 0;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="spinner" aria-hidden="true"></div>
+      <h1>フォームを開いています…</h1>
+      <p class="detail" id="detail">日次報告フォームへ移動します。</p>
+      <a class="open-btn" id="openBtn" href="#" rel="noopener">フォームを開く</a>
+      <p class="note">自動で移動しない場合は、上のボタンを押してください。</p>
+    </main>
+
+    <script>
+      (function () {
+        var FORM_BASE = "https://docs.google.com/forms/d/e/1FAIpQLSdH8uDDtgHW-gDXwitEPM1dLJMEAOX5nATNQ2HZfMhGv3cP_A/viewform";
+        var VALID_STAFF = ["かつき", "こう", "かりん"];
+
+        // スタッフ名（?s=かつき など）。3名以外・未指定は名前なし。
+        var staff = null;
+        try {
+          var s = new URLSearchParams(window.location.search).get("s");
+          if (s && VALID_STAFF.indexOf(s) !== -1) staff = s;
+        } catch (e) { /* パラメータが読めなければ名前なしで続行 */ }
+
+        // 日本時間の「今日」
+        var year, month, day;
+        try {
+          var parts = new Intl.DateTimeFormat("ja-JP", {
+            timeZone: "Asia/Tokyo",
+            year: "numeric", month: "numeric", day: "numeric"
+          }).formatToParts(new Date());
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === "year") year = parseInt(parts[i].value, 10);
+            if (parts[i].type === "month") month = parseInt(parts[i].value, 10);
+            if (parts[i].type === "day") day = parseInt(parts[i].value, 10);
+          }
+        } catch (e) { /* フォールバックへ */ }
+        if (!year || !month || !day) {
+          var jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+          year = jst.getUTCFullYear();
+          month = jst.getUTCMonth() + 1;
+          day = jst.getUTCDate();
+        }
+
+        // フォームURL（名前と日付を事前入力）
+        var params = new URLSearchParams();
+        if (staff) params.set("entry.757380753", staff);
+        params.set("entry.1941707667_year", String(year));
+        params.set("entry.1941707667_month", String(month));
+        params.set("entry.1941707667_day", String(day));
+        var target = FORM_BASE + "?" + params.toString();
+
+        // 画面にも内容を表示（移動前の確認＆手動ボタン用）
+        var detail = document.getElementById("detail");
+        var dateText = year + "年" + month + "月" + day + "日";
+        detail.innerHTML = staff
+          ? "<strong>" + staff + "</strong> さん ／ " + dateText + " 分の報告です。"
+          : dateText + " 分の報告です。";
+        document.getElementById("openBtn").href = target;
+
+        // 即リダイレクト（履歴に残さない）
+        window.setTimeout(function () {
+          window.location.replace(target);
+        }, 400);
+      })();
+    </script>
+  </body>
+</html>
