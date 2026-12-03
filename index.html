@@ -119,13 +119,27 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   dateEl.value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
 
+  function selectStaff(name) {
+    document.querySelectorAll(".staff-btn").forEach(function (b) {
+      if (b.getAttribute("data-name") === name) {
+        b.classList.add("selected");
+        staffName = name;
+      } else {
+        b.classList.remove("selected");
+      }
+    });
+  }
   document.querySelectorAll(".staff-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll(".staff-btn").forEach(function (b) { b.classList.remove("selected"); });
-      btn.classList.add("selected");
-      staffName = btn.getAttribute("data-name");
+      selectStaff(btn.getAttribute("data-name"));
     });
   });
+
+  // 担当者専用リンク（?s=名前）では、その担当者を最初から選択状態にする
+  var sParam = new URLSearchParams(location.search).get("s");
+  if (sParam === "かつき" || sParam === "こう" || sParam === "かりん") {
+    selectStaff(sParam);
+  }
 
   function recalc() {
     if (prodManual) return;
@@ -200,7 +214,18 @@
   });
 
   document.getElementById("again").addEventListener("click", function () {
-    location.reload();
+    // 連続登録：担当者と日付はそのまま、数字だけクリアして入力画面に戻る
+    salesEl.value = "";
+    hoursEl.value = "";
+    prodEl.value = "";
+    prodManual = false;
+    prodAutoBtn.style.display = "none";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "送信する";
+    document.getElementById("done").style.display = "none";
+    document.getElementById("formArea").style.display = "block";
+    window.scrollTo(0, 0);
+    salesEl.focus();
   });
 })();
 </script>
