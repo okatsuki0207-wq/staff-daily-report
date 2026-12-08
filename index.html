@@ -11,7 +11,7 @@
     font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
     background: #eef1f4; color: #24303c;
   }
-  .wrap { max-width: 520px; margin: 0 auto; }
+  .wrap { max-width: 560px; margin: 0 auto; }
   h1 { font-size: 19px; margin: 4px 0 12px; text-align: center; }
   .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
   .tab {
@@ -20,62 +20,49 @@
   }
   .tab.on { background: #5b84ae; color: #fff; }
   .card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 1px 4px rgba(30,50,80,.08); }
-  label { display: block; font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
-  label:first-child { margin-top: 0; }
-  input[type="date"], input[type="number"] {
-    width: 100%; padding: 12px; font-size: 17px;
-    border: 1.5px solid #c9d3dd; border-radius: 10px; background: #fff; color: #24303c;
-  }
-  .staff { display: flex; gap: 8px; }
+  .staff { display: flex; gap: 8px; margin-bottom: 12px; }
   .staff button {
     flex: 1; padding: 13px 4px; font-size: 17px; font-weight: 700;
     background: #fff; color: #33475c; border: 2px solid #c9d3dd; border-radius: 10px; cursor: pointer;
   }
   .staff button.on { background: #5b84ae; border-color: #5b84ae; color: #fff; }
-  .hint { font-size: 12px; color: #71808f; margin-top: 4px; }
-  .prow { display: flex; gap: 8px; align-items: flex-end; }
-  .prow .grow { flex: 1; }
-  .mini {
-    padding: 10px 8px; font-size: 13px; font-weight: 700; white-space: nowrap;
-    background: #eef3f8; color: #41628a; border: none; border-radius: 10px; cursor: pointer;
-  }
-  .submit {
-    width: 100%; margin-top: 20px; padding: 15px; font-size: 18px; font-weight: 800;
-    background: #5b84ae; color: #fff; border: none; border-radius: 12px; cursor: pointer;
-  }
-  .submit:disabled { opacity: .5; }
-  .cancel {
-    width: 100%; margin-top: 10px; padding: 12px; font-size: 15px; font-weight: 700;
-    background: #fff; color: #71808f; border: 1.5px solid #c9d3dd; border-radius: 12px; cursor: pointer;
-  }
-  .err { color: #c0392b; font-size: 14px; font-weight: 700; margin-top: 12px; min-height: 1em; }
-  .ok-view { text-align: center; padding: 10px 0 2px; }
-  .ok-view .big { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-  .ok-view .sum { font-size: 16px; line-height: 1.9; color: #33475c; }
+  .hint { font-size: 12px; color: #71808f; margin-top: 8px; line-height: 1.7; }
   .monthbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .monthbar .m { font-size: 18px; font-weight: 800; }
   .monthbar button {
     padding: 8px 14px; font-size: 15px; font-weight: 700;
     background: #fff; border: 1.5px solid #c9d3dd; border-radius: 9px; color: #41628a; cursor: pointer;
   }
-  .totals { font-size: 13.5px; line-height: 1.8; color: #33475c; margin-bottom: 10px; }
-  .totals b { color: #24303c; }
+  .savestate { font-size: 13px; font-weight: 700; color: #71808f; min-height: 1.4em; margin-bottom: 6px; text-align: right; }
+  .savestate.ok { color: #2e7d4f; }
+  .savestate.ng { color: #c0392b; }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th, td { border: 1px solid #dde4ec; padding: 7px 4px; text-align: center; }
+  th, td { border: 1px solid #dde4ec; padding: 6px 3px; text-align: center; }
   th { background: #f2f6fa; font-size: 13px; }
-  td.day { font-weight: 700; background: #fafcfe; white-space: nowrap; }
-  td.has { background: #e8f0f8; font-weight: 700; color: #2f5b8f; cursor: pointer; }
-  td.none { color: #b9c4cf; }
+  td.day { font-weight: 700; background: #fafcfe; white-space: nowrap; width: 52px; }
   tr.sun td.day { color: #c0392b; }
   tr.sat td.day { color: #2f5b8f; }
+  tr.today td { background: #fff8e1; }
+  tr.today td.day { background: #fdf3c8; }
+  td input {
+    width: 100%; padding: 9px 4px; font-size: 16px; text-align: right;
+    border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: #24303c;
+  }
+  td input:focus { border-color: #5b84ae; background: #fff; outline: none; }
+  td input.filled { font-weight: 700; }
+  td.pcell { background: #f7fafc; }
+  td.pcell input { color: #2f5b8f; }
+  .totals { font-size: 13.5px; line-height: 1.8; color: #33475c; margin-bottom: 10px; }
+  .totals b { color: #24303c; }
+  td.has { background: #e8f0f8; font-weight: 700; color: #2f5b8f; cursor: pointer; }
+  td.partial { background: #fdf6e0; font-weight: 700; color: #8a6d1a; cursor: pointer; }
+  td.none { color: #b9c4cf; }
   .detail { margin-top: 14px; }
   .detail h3 { font-size: 16px; margin: 0 0 8px; }
   .rec { border: 1.5px solid #dde4ec; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
   .rec .vals { font-size: 15px; line-height: 1.7; }
   .rec .ops { display: flex; gap: 8px; margin-top: 8px; }
-  .rec .ops button {
-    flex: 1; padding: 9px; font-size: 14px; font-weight: 700; border-radius: 9px; cursor: pointer;
-  }
+  .rec .ops button { flex: 1; padding: 9px; font-size: 14px; font-weight: 700; border-radius: 9px; cursor: pointer; }
   .edit-btn { background: #5b84ae; color: #fff; border: none; }
   .del-btn { background: #fff; color: #c0392b; border: 1.5px solid #e0b4ae; }
   .modal-bg {
@@ -88,7 +75,6 @@
   .modal .b { font-size: 15px; line-height: 1.8; color: #33475c; }
   .modal .row { display: flex; gap: 8px; margin-top: 16px; }
   .modal .row button { flex: 1; padding: 13px; font-size: 16px; font-weight: 800; border-radius: 10px; cursor: pointer; }
-  .primary { background: #5b84ae; color: #fff; border: none; }
   .danger { background: #c0392b; color: #fff; border: none; }
   .ghost { background: #fff; color: #71808f; border: 1.5px solid #c9d3dd; }
   .loading { text-align: center; color: #71808f; padding: 18px 0; font-size: 14px; }
@@ -102,37 +88,27 @@
     <div class="tab" id="tabData">データ</div>
   </div>
 
-  <!-- 入力ビュー -->
+  <!-- 入力ビュー（その場で編集・自動保存） -->
   <div id="viewInput">
-    <div class="card" id="formCard">
-      <div id="editBanner" class="hint" style="display:none;font-weight:700;color:#2f5b8f;">編集中のデータを直しています</div>
-      <label>日付</label>
-      <input type="date" id="date">
-      <label>スタッフ</label>
+    <div class="card">
       <div class="staff" id="staffBtns">
         <button type="button" data-s="かつき">かつき</button>
         <button type="button" data-s="こう">こう</button>
         <button type="button" data-s="かりん">かりん</button>
       </div>
-      <label>技術売上（円）</label>
-      <input type="number" id="sales" inputmode="numeric" placeholder="例：73000">
-      <label>施術時間（時間）</label>
-      <input type="number" id="hours" inputmode="decimal" step="0.25" placeholder="例：4時間30分 → 4.5">
-      <label>生産性（円/時）</label>
-      <div class="prow">
-        <div class="grow"><input type="number" id="prod" inputmode="numeric" placeholder="自動で計算されます"></div>
-        <button type="button" class="mini" id="autoBtn">自動計算に戻す</button>
+      <div class="monthbar">
+        <button id="prevMi">◀ 前月</button>
+        <div class="m" id="monthLabelI"></div>
+        <button id="nextMi">翌月 ▶</button>
       </div>
-      <div class="hint">売上と時間を入れると自動で計算されます。生産性だけ分かるときは、生産性だけの入力でもOKです。</div>
-      <div class="err" id="err"></div>
-      <button class="submit" id="submitBtn">送信する</button>
-      <button class="cancel" id="cancelEditBtn" style="display:none;">編集をやめる</button>
-    </div>
-    <div class="card ok-view" id="okCard" style="display:none;">
-      <div class="big">保存しました</div>
-      <div class="sum" id="okSum"></div>
-      <button class="submit" id="againBtn">もう1件入力する</button>
-      <button class="cancel" id="toDataBtn">データを見る</button>
+      <div class="savestate" id="saveState"></div>
+      <div id="gridWrap"><div class="loading">読み込み中…</div></div>
+      <div class="hint">
+        入力すると自動で保存されます（送信ボタンはありません）。<br>
+        売上だけ先に入れて、あとから時間だけ入れる、といった使い方もできます。<br>
+        売上と時間がそろうと生産性は自動で計算されます。生産性の欄を直接直すと、その値が優先されます。<br>
+        全部消すとその日のデータは削除されます。
+      </div>
     </div>
   </div>
 
@@ -158,7 +134,7 @@
     <div class="b" id="modalBody"></div>
     <div class="row">
       <button class="ghost" id="modalCancel">やめる</button>
-      <button class="primary" id="modalOk">上書きする</button>
+      <button class="danger" id="modalOk">削除する</button>
     </div>
   </div>
 </div>
@@ -182,115 +158,158 @@ const STAFF = ["かつき", "こう", "かりん"];
 const $ = (id) => document.getElementById(id);
 const yen = (n) => n == null ? "—" : Math.round(n).toLocaleString("ja-JP") + "円";
 const todayJST = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const pad = (n) => String(n).padStart(2, "0");
 
 let staff = null;
-let prodManual = false;
-let editingId = null;
+let cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
+let monthDocs = [];           // 現在の月の全スタッフ分
+let saveTimers = {};
+let savingCount = 0;
 
-/* ---------- 入力 ---------- */
-$("date").value = todayJST();
-const qs = new URLSearchParams(location.search).get("s");
-if (qs && STAFF.includes(qs)) setStaff(qs);
+function monthRange() {
+  const y = cur.getFullYear(), m = cur.getMonth();
+  const lastD = new Date(y, m + 1, 0).getDate();
+  return { y, m, lastD, first: `${y}-${pad(m + 1)}-01`, last: `${y}-${pad(m + 1)}-${pad(lastD)}` };
+}
+function docFor(date, name) { return monthDocs.find(r => r.date === date && r.staff === name) || null; }
 
+async function loadMonth() {
+  const { y, m, first, last } = monthRange();
+  $("monthLabel").textContent = `${y}年${m + 1}月`;
+  $("monthLabelI").textContent = `${y}年${m + 1}月`;
+  $("detail").innerHTML = "";
+  try {
+    const q = query(collection(db, COL), where("date", ">=", first), where("date", "<=", last));
+    const snap = await getDocs(q);
+    monthDocs = [];
+    snap.forEach(d => monthDocs.push({ id: d.id, ...d.data() }));
+  } catch (e) {
+    monthDocs = [];
+    $("gridWrap").innerHTML = '<div class="loading">読み込めませんでした。通信状態を確認してください。</div>';
+    $("tableWrap").innerHTML = '<div class="loading">読み込めませんでした。通信状態を確認してください。</div>';
+    return;
+  }
+  renderGrid();
+  renderMonth();
+}
+
+/* ---------- 入力グリッド ---------- */
 function setStaff(s) {
   staff = s;
   document.querySelectorAll("#staffBtns button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
+  renderGrid();
 }
 document.querySelectorAll("#staffBtns button").forEach(b => b.addEventListener("click", () => setStaff(b.dataset.s)));
+const qs = new URLSearchParams(location.search).get("s");
+if (qs && STAFF.includes(qs)) staff = qs; else staff = "かつき";
+document.querySelectorAll("#staffBtns button").forEach(b => b.classList.toggle("on", b.dataset.s === staff));
 
-function calcProd() {
-  const s = parseFloat($("sales").value), h = parseFloat($("hours").value);
-  if (!isNaN(s) && !isNaN(h) && h > 0) return Math.round(s / h);
-  return null;
-}
-function refreshProd() {
-  if (prodManual) return;
-  const p = calcProd();
-  $("prod").value = p == null ? "" : p;
-}
-$("sales").addEventListener("input", refreshProd);
-$("hours").addEventListener("input", refreshProd);
-$("prod").addEventListener("input", () => { prodManual = true; });
-$("autoBtn").addEventListener("click", () => { prodManual = false; refreshProd(); });
-
-function showModal(title, body, okLabel, danger) {
-  return new Promise((resolve) => {
-    $("modalTitle").textContent = title;
-    $("modalBody").innerHTML = body;
-    const ok = $("modalOk");
-    ok.textContent = okLabel;
-    ok.className = danger ? "danger" : "primary";
-    $("modalBg").classList.add("show");
-    const close = (v) => { $("modalBg").classList.remove("show"); ok.onclick = null; $("modalCancel").onclick = null; resolve(v); };
-    ok.onclick = () => close(true);
-    $("modalCancel").onclick = () => close(false);
+function renderGrid() {
+  if (!staff) { $("gridWrap").innerHTML = '<div class="loading">スタッフを選んでください</div>'; return; }
+  const { y, m, lastD } = monthRange();
+  const wnames = ["日", "月", "火", "水", "木", "金", "土"];
+  const today = todayJST();
+  let html = "<table><tr><th>日</th><th>売上（円）</th><th>時間</th><th>生産性（円/時）</th></tr>";
+  for (let d = 1; d <= lastD; d++) {
+    const date = `${y}-${pad(m + 1)}-${pad(d)}`;
+    const w = new Date(y, m, d).getDay();
+    const cls = (w === 0 ? "sun" : (w === 6 ? "sat" : "")) + (date === today ? " today" : "");
+    const r = docFor(date, staff);
+    const sv = r && r.sales != null ? r.sales : "";
+    const hv = r && r.hours != null ? r.hours : "";
+    const pv = r && r.productivity != null ? r.productivity : "";
+    const manual = r && r.sales != null && r.hours != null && r.hours > 0 && r.productivity != null && r.productivity !== Math.round(r.sales / r.hours) ? "1" : "";
+    html += `<tr class="${cls}" data-date="${date}" data-manual="${manual}">
+      <td class="day">${d}（${wnames[w]}）</td>
+      <td><input type="number" inputmode="numeric" data-f="sales" value="${sv}" placeholder="—"></td>
+      <td><input type="number" inputmode="decimal" step="0.25" data-f="hours" value="${hv}" placeholder="—"></td>
+      <td class="pcell"><input type="number" inputmode="numeric" data-f="prod" value="${pv}" placeholder="自動"></td>
+    </tr>`;
+  }
+  html += "</table>";
+  $("gridWrap").innerHTML = html;
+  $("gridWrap").querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("input", onCellInput);
+    inp.addEventListener("change", onCellChange);
   });
 }
 
-async function findSameDay(date, name, excludeId) {
-  const q = query(collection(db, COL), where("date", "==", date), where("staff", "==", name));
-  const snap = await getDocs(q);
-  const docs = [];
-  snap.forEach(d => { if (d.id !== excludeId) docs.push({ id: d.id, ...d.data() }); });
-  return docs;
+function rowOf(inp) { return inp.closest("tr"); }
+function rowVals(tr) {
+  const get = (f) => {
+    const v = tr.querySelector(`input[data-f="${f}"]`).value;
+    return v === "" ? null : Number(v);
+  };
+  return { sales: get("sales"), hours: get("hours"), prod: get("prod") };
+}
+function calcProd(s, h) { return (s != null && h != null && h > 0) ? Math.round(s / h) : null; }
+
+function onCellInput(e) {
+  const inp = e.target, tr = rowOf(inp), f = inp.dataset.f;
+  inp.classList.toggle("filled", inp.value !== "");
+  if (f === "prod") { tr.dataset.manual = inp.value === "" ? "" : "1"; }
+  if ((f === "sales" || f === "hours") && !tr.dataset.manual) {
+    const { sales, hours } = rowVals(tr);
+    const p = calcProd(sales, hours);
+    const prodInp = tr.querySelector('input[data-f="prod"]');
+    prodInp.value = p == null ? "" : p;
+    prodInp.classList.toggle("filled", p != null);
+  }
+  const date = tr.dataset.date;
+  clearTimeout(saveTimers[date]);
+  saveTimers[date] = setTimeout(() => saveRow(tr), 900);
+}
+function onCellChange(e) {
+  const tr = rowOf(e.target), date = tr.dataset.date;
+  clearTimeout(saveTimers[date]);
+  saveRow(tr);
 }
 
-$("submitBtn").addEventListener("click", async () => {
-  const err = $("err"); err.textContent = "";
-  const date = $("date").value;
-  const salesV = $("sales").value === "" ? null : Number($("sales").value);
-  const hoursV = $("hours").value === "" ? null : Number($("hours").value);
-  let prodV = $("prod").value === "" ? null : Number($("prod").value);
-  if (!date) { err.textContent = "日付を選んでください"; return; }
-  if (!staff) { err.textContent = "スタッフを選んでください"; return; }
-  const hasPair = salesV != null && hoursV != null;
-  if (!hasPair && prodV == null) { err.textContent = "売上と時間、または生産性を入力してください"; return; }
-  if (hasPair && !prodManual) prodV = calcProd();
-  if (prodV == null && hasPair) prodV = calcProd();
-  if (prodV == null) { err.textContent = "生産性が計算できませんでした"; return; }
+function setSaveState(txt, cls) {
+  const el = $("saveState");
+  el.textContent = txt; el.className = "savestate" + (cls ? " " + cls : "");
+}
 
-  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "保存中…";
+async function saveRow(tr) {
+  const date = tr.dataset.date;
+  const { sales, hours, prod } = rowVals(tr);
+  const manual = !!tr.dataset.manual;
+  let productivity = null;
+  const auto = calcProd(sales, hours);
+  if (manual && prod != null) productivity = prod;
+  else if (auto != null) productivity = auto;
+  else if (prod != null && (sales == null || hours == null)) productivity = prod;
+  // 生産性欄に値があっても売上・時間がそろっていて手動でなければ自動値を優先
+  if (!manual && auto != null) productivity = auto;
+
+  const existing = docFor(date, staff);
+  const allEmpty = sales == null && hours == null && productivity == null;
+  savingCount++; setSaveState("保存中…", "");
   try {
-    const data = { date, staff, productivity: prodV, updatedAt: new Date().toISOString() };
-    if (salesV != null) data.sales = salesV; else data.sales = null;
-    if (hoursV != null) data.hours = hoursV; else data.hours = null;
-
-    if (editingId) {
-      await updateDoc(doc(db, COL, editingId), data);
+    if (allEmpty) {
+      if (existing) {
+        await deleteDoc(doc(db, COL, existing.id));
+        monthDocs = monthDocs.filter(r => r.id !== existing.id);
+      }
     } else {
-      const dup = await findSameDay(date, staff, null);
-      if (dup.length > 0) {
-        const d = dup[0];
-        const body = `${date} の ${staff} さんのデータが既にあります。<br>売上：${yen(d.sales)}／時間：${d.hours ?? "—"}時間／生産性：${yen(d.productivity)}<br>新しい内容で上書きしますか？`;
-        const ok = await showModal("データが既にあります", body, "上書きする", false);
-        if (!ok) { btn.disabled = false; btn.textContent = "送信する"; return; }
-        await updateDoc(doc(db, COL, d.id), data);
+      const data = { date, staff, sales, hours, productivity, updatedAt: new Date().toISOString() };
+      if (existing) {
+        await updateDoc(doc(db, COL, existing.id), data);
+        Object.assign(existing, data);
       } else {
         data.createdAt = new Date().toISOString();
-        await addDoc(collection(db, COL), data);
+        const ref = await addDoc(collection(db, COL), data);
+        monthDocs.push({ id: ref.id, ...data });
       }
     }
-    showOk(date, staff, salesV, hoursV, prodV);
+    renderMonth();
+    savingCount--;
+    if (savingCount <= 0) { savingCount = 0; setSaveState("保存しました ✓", "ok"); }
   } catch (e) {
-    err.textContent = "保存できませんでした。通信状態を確認してもう一度試してください。";
+    savingCount--;
+    setSaveState("保存できませんでした。通信状態を確認してください", "ng");
   }
-  btn.disabled = false; btn.textContent = editingId ? "上書き保存する" : "送信する";
-});
-
-function showOk(date, name, s, h, p) {
-  $("okSum").innerHTML = `${date}<br>${name} さん<br>売上：${yen(s)}／時間：${h ?? "—"}時間<br>生産性：${yen(p)}`;
-  $("formCard").style.display = "none";
-  $("okCard").style.display = "block";
 }
-$("againBtn").addEventListener("click", () => {
-  editingId = null; prodManual = false;
-  $("sales").value = ""; $("hours").value = ""; $("prod").value = "";
-  $("editBanner").style.display = "none"; $("cancelEditBtn").style.display = "none";
-  $("submitBtn").textContent = "送信する";
-  $("okCard").style.display = "none"; $("formCard").style.display = "block";
-});
-$("toDataBtn").addEventListener("click", () => switchTab("data"));
-$("cancelEditBtn").addEventListener("click", () => { $("againBtn").click(); switchTab("data"); });
 
 /* ---------- タブ ---------- */
 function switchTab(which) {
@@ -298,38 +317,18 @@ function switchTab(which) {
   $("tabData").classList.toggle("on", which === "data");
   $("viewInput").style.display = which === "input" ? "block" : "none";
   $("viewData").style.display = which === "data" ? "block" : "none";
-  if (which === "data") loadMonth();
 }
 $("tabInput").addEventListener("click", () => switchTab("input"));
 $("tabData").addEventListener("click", () => switchTab("data"));
 
-/* ---------- データ（月次表） ---------- */
-let cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
-let monthDocs = [];
-
+$("prevMi").addEventListener("click", () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); loadMonth(); });
+$("nextMi").addEventListener("click", () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); loadMonth(); });
 $("prevM").addEventListener("click", () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); loadMonth(); });
 $("nextM").addEventListener("click", () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); loadMonth(); });
 
-async function loadMonth() {
-  const y = cur.getFullYear(), m = cur.getMonth();
-  $("monthLabel").textContent = `${y}年${m + 1}月`;
-  $("detail").innerHTML = "";
-  $("tableWrap").innerHTML = '<div class="loading">読み込み中…</div>';
-  const first = `${y}-${String(m + 1).padStart(2, "0")}-01`;
-  const lastD = new Date(y, m + 1, 0).getDate();
-  const last = `${y}-${String(m + 1).padStart(2, "0")}-${String(lastD).padStart(2, "0")}`;
-  try {
-    const q = query(collection(db, COL), where("date", ">=", first), where("date", "<=", last));
-    const snap = await getDocs(q);
-    monthDocs = [];
-    snap.forEach(d => monthDocs.push({ id: d.id, ...d.data() }));
-    renderMonth(y, m, lastD);
-  } catch (e) {
-    $("tableWrap").innerHTML = '<div class="loading">読み込めませんでした。通信状態を確認してください。</div>';
-  }
-}
-
-function renderMonth(y, m, lastD) {
+/* ---------- データ（月次表） ---------- */
+function renderMonth() {
+  const { y, m, lastD } = monthRange();
   const byKey = {};
   monthDocs.forEach(r => { byKey[r.date + "|" + r.staff] = r; });
   let totalsHtml = "";
@@ -347,19 +346,20 @@ function renderMonth(y, m, lastD) {
   for (let d = 1; d <= lastD; d++) {
     const dt = new Date(y, m, d);
     const w = dt.getDay();
-    const key = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const key = `${y}-${pad(m + 1)}-${pad(d)}`;
     const cls = w === 0 ? "sun" : (w === 6 ? "sat" : "");
     html += `<tr class="${cls}"><td class="day">${d}（${wnames[w]}）</td>`;
     STAFF.forEach(name => {
       const r = byKey[key + "|" + name];
-      if (r) html += `<td class="has" data-date="${key}" data-staff="${name}">${Math.round(r.productivity).toLocaleString("ja-JP")}</td>`;
+      if (r && r.productivity != null) html += `<td class="has" data-date="${key}" data-staff="${name}">${Math.round(r.productivity).toLocaleString("ja-JP")}</td>`;
+      else if (r) html += `<td class="partial" data-date="${key}" data-staff="${name}">入力中</td>`;
       else html += `<td class="none">−</td>`;
     });
     html += "</tr>";
   }
-  html += "</table><div class='hint'>数字は生産性（円/時）。タップすると詳細が見られます。</div>";
+  html += "</table><div class='hint'>数字は生産性（円/時）。「入力中」は売上または時間だけ入っている状態。タップすると詳細が見られます。</div>";
   $("tableWrap").innerHTML = html;
-  document.querySelectorAll("td.has").forEach(td => td.addEventListener("click", () => showDetail(td.dataset.date, td.dataset.staff)));
+  document.querySelectorAll("td.has, td.partial").forEach(td => td.addEventListener("click", () => showDetail(td.dataset.date, td.dataset.staff)));
 }
 
 function showDetail(date, name) {
@@ -367,39 +367,51 @@ function showDetail(date, name) {
   let html = `<h3>${date}／${name} さん</h3>`;
   rows.forEach(r => {
     html += `<div class="rec"><div class="vals">売上：${yen(r.sales)}<br>時間：${r.hours ?? "—"}時間<br>生産性：${yen(r.productivity)}</div>
-      <div class="ops"><button class="edit-btn" data-edit="${r.id}">修正する</button><button class="del-btn" data-del="${r.id}">削除する</button></div></div>`;
+      <div class="ops"><button class="edit-btn" data-edit="${r.id}">入力画面で直す</button><button class="del-btn" data-del="${r.id}">削除する</button></div></div>`;
   });
   $("detail").innerHTML = html;
-  document.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => startEdit(b.dataset.edit)));
+  document.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => gotoEdit(b.dataset.edit)));
   document.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => doDelete(b.dataset.del)));
   $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function startEdit(id) {
+function gotoEdit(id) {
   const r = monthDocs.find(x => x.id === id);
   if (!r) return;
-  editingId = id;
-  $("date").value = r.date;
   setStaff(r.staff);
-  $("sales").value = r.sales ?? "";
-  $("hours").value = r.hours ?? "";
-  $("prod").value = r.productivity ?? "";
-  prodManual = true;
-  $("editBanner").style.display = "block";
-  $("cancelEditBtn").style.display = "block";
-  $("submitBtn").textContent = "上書き保存する";
   switchTab("input");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const tr = $("gridWrap").querySelector(`tr[data-date="${r.date}"]`);
+  if (tr) {
+    tr.scrollIntoView({ behavior: "smooth", block: "center" });
+    const inp = tr.querySelector('input[data-f="sales"]');
+    if (inp) setTimeout(() => inp.focus(), 350);
+  }
+}
+
+function showModal(title, body) {
+  return new Promise((resolve) => {
+    $("modalTitle").textContent = title;
+    $("modalBody").innerHTML = body;
+    $("modalBg").classList.add("show");
+    const close = (v) => { $("modalBg").classList.remove("show"); $("modalOk").onclick = null; $("modalCancel").onclick = null; resolve(v); };
+    $("modalOk").onclick = () => close(true);
+    $("modalCancel").onclick = () => close(false);
+  });
 }
 
 async function doDelete(id) {
   const r = monthDocs.find(x => x.id === id);
   if (!r) return;
-  const ok = await showModal("削除しますか", `${r.date} の ${r.staff} さんのデータ（生産性：${yen(r.productivity)}）を削除します。`, "削除する", true);
+  const ok = await showModal("削除しますか", `${r.date} の ${r.staff} さんのデータ（生産性：${yen(r.productivity)}）を削除します。`);
   if (!ok) return;
   await deleteDoc(doc(db, COL, id));
-  loadMonth();
+  monthDocs = monthDocs.filter(x => x.id !== id);
+  $("detail").innerHTML = "";
+  renderGrid();
+  renderMonth();
 }
+
+loadMonth();
 </script>
 </body>
 </html>
